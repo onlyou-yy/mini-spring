@@ -14,5 +14,6 @@ public class Cat {
     public void say() {
         System.out.printf("i has food: %s%n", "fish");
         System.out.printf("my food name is: %s%n", food.name);
+        System.out.printf("the food master is:%s%n", food.master.name);
     }
 }
