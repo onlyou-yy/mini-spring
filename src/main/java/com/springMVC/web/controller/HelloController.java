@@ -1,8 +1,8 @@
-package com.web.controller;
+package com.springMVC.web.controller;
 
 import com.miniSpring.Component;
 import com.springMVC.*;
-import com.web.vo.UserVO;
+import com.springMVC.web.vo.UserVO;
 
 @Controller
 @Component

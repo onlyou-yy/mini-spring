@@ -1,4 +1,4 @@
-package com.beanTest;
+package com.miniSpring.beanTest;
 
 import com.miniSpring.Autowired;
 import com.miniSpring.Component;

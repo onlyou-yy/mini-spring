@@ -1,4 +1,4 @@
-package com.beanTest;
+package com.miniSpring.beanTest;
 
 import com.miniSpring.BeanPostProcessor;
 import com.miniSpring.Component;

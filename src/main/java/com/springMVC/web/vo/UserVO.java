@@ -1,4 +1,4 @@
-package com.web.vo;
+package com.springMVC.web.vo;
 
 public class UserVO {
     private String name;
