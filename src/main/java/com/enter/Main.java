@@ -8,6 +8,6 @@ import java.io.IOException;
 // 点击装订区域中的 <icon src="AllIcons.Actions.Execute"/> 图标。
 public class Main {
     public static void main(String[] args) throws IOException {
-        new ApplicationContext("com.beanTest");
+        new ApplicationContext("com.springMVC");
     }
 }

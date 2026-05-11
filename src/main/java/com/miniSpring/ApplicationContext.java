@@ -24,10 +24,6 @@ import java.util.Map;
  */
 public class ApplicationContext {
 
-    public ApplicationContext(String packageName) throws IOException {
-        initContext(packageName);
-    }
-
     /**
      * ioc容器 {component名字: 实例}
      */
@@ -40,11 +36,14 @@ public class ApplicationContext {
      * 还没加载的对象,解决循环依赖问题
      */
     private final Map<String, Object> loadingIoc = new HashMap<>();
-
     /**
      * bean初始化钩子函数列表
      */
     private final List<BeanPostProcessor> beanPostProcessors = new ArrayList<>();
+
+    public ApplicationContext(String packageName) throws IOException {
+        initContext(packageName);
+    }
 
     /**
      * 初始化上下文，找出要造的对象、执行生命周期构钩子、进行依赖注入
@@ -52,7 +51,7 @@ public class ApplicationContext {
     public void initContext(String packageName) throws IOException {
         // 流的方式是一个个执行的，这种方式可能会在 createBean 获取bean时，bean还没加载导致无法获取到bean
 //        scanPackage(packageName).stream().filter(this::scanCreate).map(this::wrapper).forEach(this::createBean);
-        scanPackage(packageName).stream().filter(this::scanCreate).forEach(this::wrapper);
+        scanPackage(packageName).stream().filter(this::canCreate).forEach(this::wrapper);
         initializeBeanPostProcessor();
         beanDefinitionMap.values().forEach(this::createBean);
     }
@@ -132,7 +131,7 @@ public class ApplicationContext {
      * @param type
      * @return
      */
-    protected boolean scanCreate(Class<?> type) {
+    protected boolean canCreate(Class<?> type) {
         return type.isAnnotationPresent(Component.class);
     }
 
